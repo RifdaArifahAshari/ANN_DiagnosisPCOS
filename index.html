@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCOS Information Center</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #00b894;
+        --dark: #2d3436;
+        --light: #f5f6fa;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background-color: var(--light);
+        color: var(--dark);
+      }
+
+      /* HERO SECTION */
+      .hero {
+        background: linear-gradient(135deg, #00b894, #0984e3);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .btn-start {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 40px;
+        background: white;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .btn-start:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* CONTENT SECTION */
+      .container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .section-title h2 {
+        color: var(--primary);
+        font-size: 2rem;
+      }
+
+      /* CARD GRID */
+      .variable-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        border-left: 5px solid var(--primary);
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h3 {
+        margin-top: 0;
+        color: var(--dark);
+      }
+      .card .badge {
+        background: #dfe6e9;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        color: #636e72;
+      }
+      .card p {
+        color: #636e72;
+        line-height: 1.6;
+      }
+
+      /* FAQ Section */
+      .faq-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        margin-top: 50px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .faq-item {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+      }
+      .faq-item h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h1>Diagnosis Dini PCOS</h1>
+      <p>
+        Sistem Cerdas Deteksi Dini Polycystic Ovary Syndrome Menggunakan
+        Artificial Neural Network.
+      </p>
+      <a href="diagnosa.html" class="btn-start">Mulai Diagnosis Sekarang ➜</a>
+    </div>
+
+    <div class="container">
+      <div class="faq-box" style="margin-top: 0; margin-bottom: 50px">
+        <h2 style="text-align: center; color: var(--primary)">Apa itu PCOS?</h2>
+        <p
+          style="
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+          "
+        >
+          <strong>Polycystic Ovary Syndrome (PCOS)</strong> adalah gangguan
+          hormon yang terjadi pada wanita di usia subur. Penderita PCOS mungkin
+          mengalami periode menstruasi yang jarang atau berkepanjangan, serta
+          kadar hormon pria (androgen) yang berlebihan. Sistem ini membantu
+          memprediksi risiko Anda berdasarkan data medis.
+        </p>
+      </div>
+
+      <div class="section-title">
+        <h2>Memahami Variabel Medis</h2>
+        <p>
+          
+          Dari mana angka-angka ini didapat? Semua data di bawah ini didapatkan
+          dari <strong>Hasil Uji Laboratorium (Tes Darah)</strong>.
+        </p>
+      </div>
+
+      <div class="variable-grid">
+        <div class="card">
+          <span class="badge">Sangat Penting</span>
+          <h3>AMH (Anti-Mullerian Hormone)</h3>
+          <p>
+            <strong>Apa itu?</strong> Hormon yang menunjukkan cadangan sel
+            telur.
+          </p>
+          <p>
+            <strong>Hubungan dengan PCOS:</strong> Wanita dengan PCOS seringkali
+            memiliki kadar AMH yang <strong>tinggi</strong> (> 3.0 ng/mL) karena
+            banyaknya folikel kecil yang menumpuk di ovarium.
+          </p>
+          <small>📍 Didapat dari: Tes darah AMH.</small>
+        </div>
+
+        <div class="card">
+          <span class="badge">Penting</span>
+          <h3>Beta-HCG (I & II)</h3>
+          <p>
+            <strong>Apa itu?</strong> Hormon Human Chorionic Gonadotropin.
+            Biasanya untuk tes kehamilan.
+          </p>
+          <p>
+            <strong>Hubungan dengan PCOS:</strong> Digunakan untuk menyingkirkan
+            kemungkinan kehamilan dan mendeteksi kelainan jaringan ovarium
+            tertentu.
+          </p>
+          <small>📍 Didapat dari: Tes darah Beta-hCG.</small>
+        </div>
+
+        <div class="card">
+          <span class="badge">Faktor Risiko</span>
+          <h3>BMI (Body Mass Index)</h3>
+          <p>
+            <strong>Apa itu?</strong> Indeks Massa Tubuh yang dihitung dari
+            Berat (kg) dibagi Tinggi (m²).
+          </p>
+          <p>
+            <strong>Hubungan dengan PCOS:</strong> Wanita dengan obesitas (BMI >
+            25) memiliki risiko resistensi insulin yang memperparah gejala PCOS.
+          </p>
+          <small>📍 Didapat dari: Perhitungan Berat & Tinggi.</small>
+        </div>
+
+        <div class="card">
+          <span class="badge">Rasio Hormon</span>
+          <h3>LH & FSH</h3>
+          <p>
+            <strong>Apa itu?</strong> Luteinizing Hormone & Follicle Stimulating
+            Hormone.
+          </p>
+          <p>
+            <strong>Hubungan dengan PCOS:</strong> Normalnya rasio LH:FSH adalah
+            1:1. Pada pasien PCOS, LH seringkali 2x atau 3x lebih tinggi
+            daripada FSH.
+          </p>
+          <small>📍 Didapat dari: Tes darah panel hormon.</small>
+        </div>
+
+        <div class="card">
+          <span class="badge">Gejala Fisik</span>
+          <h3>Cycle Length (Siklus Haid)</h3>
+          <p>
+            <strong>Apa itu?</strong> Jarak hari antara hari pertama haid bulan
+            lalu ke bulan ini.
+          </p>
+          <p>
+            <strong>Hubungan dengan PCOS:</strong> Siklus yang tidak teratur (>
+            35 hari) atau jarang haid adalah ciri utama PCOS.
+          </p>
+          <small>📍 Didapat dari: Catatan menstruasi pribadi.</small>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 30px;
+        background: white;
+        margin-top: 50px;
+        color: #aaa;
+      "
+    >
+      <p>&copy; 2025 Sistem Cerdas - Tugas Akhir</p>
+    </footer>
+  </body>
+</html>

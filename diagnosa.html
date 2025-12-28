@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Diagnosis PCOS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #00b894;
+        --warning: #fdcb6e;
+        --danger: #ff7675;
+        --success: #00cec9;
+        --bg: #f5f6fa;
+        --text: #2d3436;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg);
+        padding: 20px;
+        color: var(--text);
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: 2fr 1fr; /* Membagi layar: Form (Kiri) & Panduan (Kanan) */
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* CARD STYLE */
+      .card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+      }
+
+      .header {
+        grid-column: 1 / -1;
+        background: var(--primary);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .back-link {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 15px;
+        border-radius: 20px;
+      }
+
+      h3 {
+        margin-top: 0;
+        color: var(--primary);
+        border-bottom: 2px solid #f1f2f6;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      /* FORM INPUTS */
+      .form-group {
+        margin-bottom: 25px;
+        position: relative;
+      }
+      label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #dfe6e9;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: 0.3s;
+      }
+      input:focus {
+        border-color: var(--primary);
+        outline: none;
+      }
+
+      /* HELPER TEXT & BADGES */
+      .helper-text {
+        font-size: 0.8rem;
+        color: #636e72;
+        margin-top: 5px;
+        display: block;
+      }
+      .status-badge {
+        position: absolute;
+        right: 0;
+        top: 0;
+        font-size: 0.75rem;
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 10px;
+        display: none; /* Sembunyi dulu */
+      }
+      .bg-low {
+        background: #74b9ff;
+        color: white;
+      }
+      .bg-normal {
+        background: var(--success);
+        color: white;
+      }
+      .bg-high {
+        background: var(--danger);
+        color: white;
+      }
+
+      /* SIDEBAR PANDUAN */
+      .guide-box {
+        background: #fff;
+        border-radius: 15px;
+        padding: 25px;
+        height: fit-content;
+      }
+      .guide-item {
+        margin-bottom: 20px;
+        border-bottom: 1px dashed #dfe6e9;
+        padding-bottom: 15px;
+      }
+      .guide-item h4 {
+        margin: 0 0 5px 0;
+        font-size: 1rem;
+        color: var(--text);
+      }
+      .guide-item p {
+        font-size: 0.85rem;
+        color: #636e72;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .range-bar {
+        display: flex;
+        height: 6px;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .range-seg {
+        height: 100%;
+      }
+
+      /* BUTTONS */
+      .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: var(--text);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-submit:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      /* HASIL DIAGNOSA */
+      #resultBox {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        border: 2px solid transparent;
+      }
+      .res-success {
+        background: #dff9fb;
+        border-color: #00cec9 !important;
+        color: #00b894;
+      }
+      .res-danger {
+        background: #ffeaa7;
+        border-color: #ff7675 !important;
+        color: #d63031;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 style="margin: 0">Formulir Klinis</h2>
+          <small>Isi data sesuai hasil laboratorium</small>
+        </div>
+        <a href="index.html" class="back-link">Kembali</a>
+      </div>
+
+      <div class="card">
+        <form id="pcosForm">
+          <h3>1. Data Fisik</h3>
+          <div style="display: flex; gap: 15px">
+            <div class="form-group" style="flex: 1">
+              <label>Nama Pasien</label>
+              <input type="text" id="nama" required />
+            </div>
+            <div class="form-group" style="flex: 1">
+              <label>Umur (Tahun)</label>
+              <input type="number" id="umur" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 15px">
+            <div class="form-group" style="flex: 1">
+              <label>Berat Badan (kg)</label>
+              <input type="number" id="bb" oninput="hitungBMI()" />
+            </div>
+            <div class="form-group" style="flex: 1">
+              <label>Tinggi Badan (cm)</label>
+              <input type="number" id="tb" oninput="hitungBMI()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label
+              >BMI (Body Mass Index)
+              <span id="bmiBadge" class="status-badge bg-normal"
+                >Normal</span
+              ></label
+            >
+            <input
+              type="text"
+              id="bmi"
+              readonly
+              style="background: #f1f2f6; cursor: not-allowed"
+              placeholder="Terisi otomatis..."
+            />
+            <small class="helper-text"
+              >Nilai BMI menunjukkan kategori berat badan Anda.</small
+            >
+          </div>
+
+          <h3>2. Hormon & Siklus</h3>
+
+          <div class="form-group">
+            <label
+              >AMH (ng/mL) <span id="amhBadge" class="status-badge"></span
+            ></label>
+            <input
+              type="number"
+              step="0.01"
+              id="amh"
+              required
+              oninput="cekAMH(this.value)"
+            />
+            <small class="helper-text"
+              >ℹ️ Standar Normal: 1.0 - 3.5 ng/mL. Wanita PCOS biasanya > 3.5
+              ng/mL.</small
+            >
+          </div>
+
+          <div style="display: flex; gap: 15px">
+            <div class="form-group" style="flex: 1">
+              <label>Beta-HCG I (mIU/mL)</label>
+              <input type="number" step="0.01" id="beta1" required />
+              <small class="helper-text">Normal (Non-Hamil): < 5 mIU/mL</small>
+            </div>
+            <div class="form-group" style="flex: 1">
+              <label>Beta-HCG II (mIU/mL)</label>
+              <input type="number" step="0.01" id="beta2" required />
+              <small class="helper-text"
+                >Jika > 5, bisa indikasi hormon tidak seimbang.</small
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label
+              >Panjang Siklus Haid (Hari)
+              <span id="cycleBadge" class="status-badge"></span
+            ></label>
+            <input type="number" id="cycle" oninput="cekSiklus(this.value)" />
+            <small class="helper-text"
+              >ℹ️ Normal: 21 - 35 hari. Jika lebih lama, disebut
+              Oligomenorrhea.</small
+            >
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnSubmit">
+            🔍 Analisis Risiko Sekarang
+          </button>
+        </form>
+
+        <div id="resultBox">
+          <h2 id="resTitle" style="margin: 0"></h2>
+          <p id="resPesan"></p>
+          <small>Tingkat Keyakinan AI: <b id="resPersen"></b></small>
+        </div>
+      </div>
+
+      <div class="guide-box">
+        <h3 style="color: var(--text); border: none">📖 Panduan Nilai</h3>
+
+        <div class="guide-item">
+          <h4>Hormon AMH</h4>
+          <p>Anti-Mullerian Hormone menunjukkan cadangan sel telur.</p>
+          <div class="range-bar">
+            <div
+              class="range-seg"
+              style="width: 30%; background: #74b9ff"
+            ></div>
+            <div
+              class="range-seg"
+              style="width: 40%; background: #00cec9"
+            ></div>
+            <div
+              class="range-seg"
+              style="width: 30%; background: #ff7675"
+            ></div>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.7rem;
+              margin-top: 3px;
+              color: #aaa;
+            "
+          >
+            <span>&lt; 1 (Rendah)</span>
+            <span>1-3.5 (Normal)</span>
+            <span>&gt; 3.5 (PCOS)</span>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <h4>Nilai BMI</h4>
+          <p>Indikator kegemukan. Obesitas memperparah gejala PCOS.</p>
+          <ul
+            style="
+              padding-left: 20px;
+              font-size: 0.85rem;
+              color: #636e72;
+              margin-top: 5px;
+            "
+          >
+            <li><b>&lt; 18.5:</b> Kurus</li>
+            <li><b>18.5 - 24.9:</b> Ideal</li>
+            <li><b>25 - 29.9:</b> Gemuk</li>
+            <li><b>&gt; 30:</b> Obesitas</li>
+          </ul>
+        </div>
+
+        <div class="guide-item">
+          <h4>Siklus Menstruasi</h4>
+          <p>Jarak dari hari pertama haid ke haid berikutnya.</p>
+          <p style="margin-top: 5px">
+            <b>Normal:</b> 21-35 hari.<br /><b>PCOS:</b> Seringkali > 35 hari
+            atau tidak teratur.
+          </p>
+        </div>
+
+        <div class="guide-item">
+          <h4>Beta HCG (Tidak Hamil)</h4>
+          <p>
+            Normalnya nilai ini sangat rendah (mendekati 0) pada wanita tidak
+            hamil. Kenaikan nilai tanpa kehamilan bisa menjadi indikator
+            gangguan.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- LOGIKA FEEDBACK LANGSUNG ---
+
+      function setBadge(id, text, colorClass) {
+        const badge = document.getElementById(id);
+        badge.style.display = "inline-block";
+        badge.innerText = text;
+        badge.className = `status-badge ${colorClass}`;
+      }
+
+      // 1. Cek AMH
+      function cekAMH(val) {
+        if (!val) {
+          document.getElementById("amhBadge").style.display = "none";
+          return;
+        }
+        val = parseFloat(val);
+        if (val < 1.0) setBadge("amhBadge", "Rendah (Low Reserve)", "bg-low");
+        else if (val <= 3.5) setBadge("amhBadge", "Normal", "bg-normal");
+        else setBadge("amhBadge", "Tinggi (Indikasi PCOS)", "bg-high");
+      }
+
+      // 2. Hitung BMI Otomatis
+      function hitungBMI() {
+        const bb = parseFloat(document.getElementById("bb").value);
+        const tb = parseFloat(document.getElementById("tb").value) / 100; // ubah ke meter
+
+        if (bb && tb) {
+          const bmi = (bb / (tb * tb)).toFixed(1);
+          document.getElementById("bmi").value = bmi;
+
+          if (bmi < 18.5) setBadge("bmiBadge", "Kurus", "bg-low");
+          else if (bmi < 25) setBadge("bmiBadge", "Ideal", "bg-normal");
+          else if (bmi < 30)
+            setBadge("bmiBadge", "Gemuk", "bg-warning"); // Kuning
+          else setBadge("bmiBadge", "Obesitas", "bg-high");
+        }
+      }
+
+      // 3. Cek Siklus Haid
+      function cekSiklus(val) {
+        if (!val) {
+          document.getElementById("cycleBadge").style.display = "none";
+          return;
+        }
+        val = parseFloat(val);
+        if (val < 21) setBadge("cycleBadge", "Polimenorea (Cepat)", "bg-low");
+        else if (val <= 35) setBadge("cycleBadge", "Normal", "bg-normal");
+        else setBadge("cycleBadge", "Oligomenorea (Lambat)", "bg-high");
+      }
+
+      // --- LOGIKA KIRIM DATA KE AI ---
+      const form = document.getElementById("pcosForm");
+      const btn = document.getElementById("btnSubmit");
+      const resultBox = document.getElementById("resultBox");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btn.innerHTML = "⏳ Sedang Menganalisis...";
+        btn.disabled = true;
+        resultBox.style.display = "none";
+
+        const data = {
+          nama: document.getElementById("nama").value,
+          beta1: document.getElementById("beta1").value,
+          beta2: document.getElementById("beta2").value,
+          amh: document.getElementById("amh").value,
+        };
+
+        try {
+          const response = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          const result = await response.json();
+
+          resultBox.style.display = "block";
+          if (result.status === "danger") {
+            resultBox.className = "res-danger";
+            document.getElementById("resTitle").innerText =
+              "⚠️ " + result.hasil;
+          } else {
+            resultBox.className = "res-success";
+            document.getElementById("resTitle").innerText =
+              "✅ " + result.hasil;
+          }
+
+          document.getElementById("resPesan").innerText = result.pesan;
+          document.getElementById("resPersen").innerText = result.persen;
+        } catch (error) {
+          alert("Gagal koneksi ke server API!");
+        } finally {
+          btn.innerHTML = "🔍 Analisis Risiko Sekarang";
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+  <footer
+    style="
+      text-align: center;
+      padding: 30px;
+      background: white;
+      margin-top: 50px;
+      color: #aaa;
+    "
+  >
+    <p>&copy; 2025 Sistem Cerdas - Tugas Akhir</p>
+  </footer>
+</html>
